@@ -99,8 +99,6 @@ impl RightAlign {
         render: impl FnOnce(),
     ) {
         // prepare alignment
-        // imgui 1.88 obsoleted `GetWindowContentRegionMax` (window-relative). The
-        // equivalent now is cursor_pos + content_region_avail.
         let [cur_x, _] = ui.cursor_pos();
         let [avail_x, _] = ui.content_region_avail();
         let window_x = cur_x + avail_x;
