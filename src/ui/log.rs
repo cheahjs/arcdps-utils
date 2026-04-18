@@ -1,7 +1,7 @@
 //! Log component.
 
 use crate::ui::{align::RightAlign, Component};
-use arcdps::imgui::{ChildWindow, Ui};
+use arcdps::imgui::Ui;
 use chrono::Local;
 
 use super::Windowable;
@@ -100,10 +100,10 @@ impl Component<()> for Log {
         ui.separator();
 
         // log contents
-        ChildWindow::new("##log-scroller")
+        ui.child_window("##log-scroller")
             .scrollable(true)
             .horizontal_scrollbar(true)
-            .build(ui, || {
+            .build(|| {
                 // render text
                 ui.text(&self.contents);
 
