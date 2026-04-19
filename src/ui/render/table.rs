@@ -3,7 +3,7 @@ use windows::{core::Interface, Win32::Graphics::Direct3D11::ID3D11ShaderResource
 
 /// Renders a table with (optional) icon headers.
 pub fn table_with_icons<'ui, N>(
-    ui: &Ui<'ui>,
+    ui: &'ui Ui,
     label: impl AsRef<str>,
     columns: &[TableIconColumn<N>],
     flags: TableFlags,
@@ -17,7 +17,7 @@ where
 
 /// Renders a table with (optional) icon headers and sizing parameters.
 pub fn table_with_icons_sizing<'ui, N>(
-    ui: &Ui<'ui>,
+    ui: &'ui Ui,
     label: impl AsRef<str>,
     columns: &[TableIconColumn<N>],
     flags: TableFlags,
@@ -55,15 +55,15 @@ pub type Icon = ID3D11ShaderResourceView;
 
 /// A table column setup with icon.
 #[derive(Debug, Clone)]
-pub struct TableIconColumn<'i, 'id, Name> {
+pub struct TableIconColumn<'i, Name> {
     pub name: Name,
     pub icon: Option<&'i Icon>,
     pub flags: TableColumnFlags,
     pub init_width_or_weight: f32,
-    pub user_id: Id<'id>,
+    pub user_id: Id,
 }
 
-impl<'i, 'id, Name> TableIconColumn<'i, 'id, Name> {
+impl<'i, Name> TableIconColumn<'i, Name> {
     /// Creates a new icon column.
     pub fn new(name: Name, icon: Option<&'i Icon>) -> Self {
         Self::with_flags(name, icon, Default::default())
@@ -80,7 +80,7 @@ impl<'i, 'id, Name> TableIconColumn<'i, 'id, Name> {
         icon: Option<&'i Icon>,
         flags: TableColumnFlags,
         init_width_or_weight: f32,
-        user_id: Id<'id>,
+        user_id: Id,
     ) -> Self {
         Self {
             name,
@@ -92,7 +92,7 @@ impl<'i, 'id, Name> TableIconColumn<'i, 'id, Name> {
     }
 
     /// Generates the equivalent [`TableColumnSetup`].
-    pub fn as_setup(&self) -> TableColumnSetup<'id, &str>
+    pub fn as_setup(&self) -> TableColumnSetup<&str>
     where
         Name: AsRef<str>,
     {
@@ -105,7 +105,7 @@ impl<'i, 'id, Name> TableIconColumn<'i, 'id, Name> {
     }
 }
 
-impl<N> Default for TableIconColumn<'_, '_, N>
+impl<N> Default for TableIconColumn<'_, N>
 where
     N: Default,
 {

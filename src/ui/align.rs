@@ -99,7 +99,9 @@ impl RightAlign {
         render: impl FnOnce(),
     ) {
         // prepare alignment
-        let [window_x, _] = ui.window_content_region_max();
+        let [cur_x, _] = ui.cursor_pos();
+        let [avail_x, _] = ui.content_region_avail();
+        let window_x = cur_x + avail_x;
         ui.same_line_with_pos(window_x - self.accumulated - *item_width);
 
         // render item

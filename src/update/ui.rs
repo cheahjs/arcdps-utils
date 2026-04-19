@@ -3,7 +3,6 @@ use crate::{
     colors::{GREEN, YELLOW},
     ui::{Component, Ui},
 };
-use arcdps::imgui::Window;
 
 impl Updater {
     /// Renders the update window if necessary.
@@ -12,11 +11,11 @@ impl Updater {
         if let Some(latest) = self.latest_if_outdated().cloned() {
             let mut open = true;
 
-            Window::new(format!("{} Update", self.name))
+            ui.window(format!("{} Update", self.name))
                 .always_auto_resize(true)
                 .collapsible(false)
                 .opened(&mut open)
-                .build(ui, || {
+                .build(|| {
                     ui.text_colored(YELLOW, format!("Current version: {}", self.current));
                     ui.text_colored(GREEN, format!("Latest version: {latest}"));
 

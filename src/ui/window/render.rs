@@ -19,7 +19,8 @@ impl WindowOptions {
                 None
             };
 
-            Window::new(&name)
+            #[allow(deprecated)]
+            Window::new(ui, &name)
                 .size(
                     size,
                     if self.auto_resize {
@@ -45,7 +46,7 @@ impl WindowOptions {
                 .scroll_bar(self.scroll_bar)
                 .focus_on_appearing(false)
                 .opened(&mut self.visible)
-                .begin(ui)
+                .begin()
         } else {
             None
         }

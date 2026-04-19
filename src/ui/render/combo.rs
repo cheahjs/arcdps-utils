@@ -1,4 +1,4 @@
-use arcdps::imgui::{Selectable, StyleColor, Ui};
+use arcdps::imgui::{StyleColor, Ui};
 use std::borrow::Cow;
 use strum::{IntoEnumIterator, VariantArray};
 
@@ -21,9 +21,10 @@ where
             let _style =
                 item_color(&entry).map(|color| ui.push_style_color(StyleColor::Text, color));
             let selected = entry == *current;
-            if Selectable::new(item_label(&entry).as_ref())
+            if ui
+                .selectable_config(item_label(&entry).as_ref())
                 .selected(selected)
-                .build(ui)
+                .build()
             {
                 changed = true;
                 *current = entry;
@@ -45,7 +46,7 @@ where
     if let Some(_token) = ui.begin_combo(label, &current) {
         for entry in T::iter() {
             let selected = entry == *current;
-            if Selectable::new(&entry).selected(selected).build(ui) {
+            if ui.selectable_config(&entry).selected(selected).build() {
                 changed = true;
                 *current = entry;
             }
@@ -66,7 +67,7 @@ where
     if let Some(_token) = ui.begin_combo(label, &current) {
         for entry in T::VARIANTS {
             let selected = *entry == *current;
-            if Selectable::new(&entry).selected(selected).build(ui) {
+            if ui.selectable_config(&entry).selected(selected).build() {
                 changed = true;
                 *current = entry.clone();
             }
